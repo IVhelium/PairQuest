@@ -1,0 +1,34 @@
+{
+    "version": 3,
+
+    "configurePresets": [
+        {
+            "name": "local-base",
+            "hidden": true,
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "{GCC PATH}"
+            }
+        },
+        {
+            "name": "local-debug",
+            "displayName": "Local Debug",
+            "inherits": ["local-base", "debug"]
+        },
+        {
+            "name": "local-release",
+            "displayName": "Local Release",
+            "inherits": ["local-base", "release"]
+        }
+    ],
+
+    "buildPresets": [
+        {
+            "name": "local-debug",
+            "configurePreset": "local-debug"
+        },
+        {
+            "name": "local-release",
+            "configurePreset": "local-release"
+        }
+    ]
+}
