@@ -32,3 +32,12 @@ typedef struct Card {
     CardSuit suit;
     CardState state;
 } Card;
+
+void card_print(const Card *card);
+
+bool card_equals(const Card *first_card, const Card *second_card);
+
+const char *card_rank_to_string(CardRank rank);
+const char *card_suit_to_string(CardSuit suit);
+
+Card card_create(CardRank rank, CardSuit suit);
