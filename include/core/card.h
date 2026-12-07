@@ -13,15 +13,18 @@ typedef enum CardRank {
     R_10,
     R_J,
     R_Q,
-    R_K
+    R_K,
+    R_COUNT
 } CardRank;
 
 typedef enum CardSuit {
     HEARTS,
-    SPADES
+    SPADES,
+    CSU_COUNT
 } CardSuit;
 
 typedef enum CardState {
+    INVALID = 0,
     HIDDEN,
     REVEALED,
     MATCHED
