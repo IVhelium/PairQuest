@@ -1,5 +1,5 @@
-#include "core/card.h"
-#include <stddef.h>
+#include "card.h"
+#include <stdio.h>
 
 // clang-format off
 static const char *card_rank_names[R_COUNT] = {
@@ -24,9 +24,16 @@ static const char *card_suit_names[CSU_COUNT] = {
 };
 // clang-format on
 
+void card_print(const Card *card)
+{
+    if (card == nullptr || card->state == INVALID) return;
+    if (card->state == HIDDEN) printf("??");
+    else printf("%2s %s", card_rank_to_string(card->rank), card_suit_to_string(card->suit));
+}
+
 bool card_equals(const Card *first_card, const Card *second_card)
 {
-    if (first_card == NULL || second_card == NULL) return false;
+    if (first_card == nullptr || second_card == nullptr) return false;
     if (first_card->state == INVALID || second_card->state == INVALID) return false;
 
     return first_card->rank == second_card->rank && first_card->suit == second_card->suit;
@@ -35,7 +42,7 @@ bool card_equals(const Card *first_card, const Card *second_card)
 const char *card_rank_to_string(CardRank rank)
 {
     if (rank < 0 || rank >= R_COUNT) return "UNKNOWN RANK";
-    if (card_rank_names[rank] == NULL) return "UNKNOWN RANK";
+    if (card_rank_names[rank] == nullptr) return "UNKNOWN RANK";
 
     return card_rank_names[rank];
 }
@@ -43,7 +50,7 @@ const char *card_rank_to_string(CardRank rank)
 const char *card_suit_to_string(CardSuit suit)
 {
     if (suit < 0 || suit >= CSU_COUNT) return "UNKNOWN SUIT";
-    if (card_suit_names[suit] == NULL) return "UNKNOWN SUIT";
+    if (card_suit_names[suit] == nullptr) return "UNKNOWN SUIT";
 
     return card_suit_names[suit];
 }
@@ -52,13 +59,7 @@ Card card_create(CardRank rank, CardSuit suit)
 {
     if ((rank < 0 || rank >= R_COUNT) || (suit < 0 || suit >= CSU_COUNT)) return (Card){0};
 
-    // clang-format off
-    Card card = {
-        .rank = rank,
-        .suit = suit,
-        .state = HIDDEN
-    };
-    // clang-format on
+    Card card = {.rank = rank, .suit = suit, .state = HIDDEN};
 
     return card;
 }
