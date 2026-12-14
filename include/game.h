@@ -13,8 +13,8 @@ typedef enum GameResult {
 typedef struct Game {
     Board board;
     History history;
-    int scores[P_COUNT];
     Player current_player;
+    int scores[P_COUNT];
 } Game;
 
 void game_free(Game *game);
@@ -24,4 +24,4 @@ void game_print_result(Game *game);
 
 bool game_init(Game *game, int rows, int columns);
 
-GameResult game_run(Game *gate);
+GameResult game_run(Game *game);

@@ -27,8 +27,8 @@ static const char *card_suit_names[CSU_COUNT] = {
 void card_print(const Card *card)
 {
     if (card == nullptr || card->state == INVALID) return;
-    if (card->state == HIDDEN) printf("??");
-    else printf("%2s %s", card_rank_to_string(card->rank), card_suit_to_string(card->suit));
+    if (card->state == HIDDEN) printf("%9s","??");
+    else printf("%2s %6s", card_rank_to_string(card->rank), card_suit_to_string(card->suit));
 }
 
 bool card_equals(const Card *first_card, const Card *second_card)
