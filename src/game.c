@@ -3,6 +3,13 @@
 #include "history.h"
 #include "player.h"
 
+static void game_select_card(Game *game);
+
+static void game_select_card(Game *game)
+{
+    
+}
+
 void game_free(Game *game)
 {
     if (game == nullptr) return;
@@ -17,8 +24,10 @@ void game_switch_player(Game *game)
 {
     if (game == nullptr) return;
     if (game->current_player == P_COUNT) return;
-    if (game->current_player == P_FIRST) game->current_player = P_SECOND;
-    else game->current_player = P_FIRST;
+    if (game->current_player == P_FIRST)
+        game->current_player = P_SECOND;
+    else
+        game->current_player = P_FIRST;
 }
 
 void game_print_status(Game *game)
@@ -46,6 +55,6 @@ bool game_init(Game *game, int rows, int columns)
 GameResult game_run(Game *game)
 {
     if (game == nullptr) return G_ERROR;
-    
+
     return G_FINISHED;
 }
