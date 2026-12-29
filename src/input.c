@@ -34,6 +34,7 @@ static bool input_limit_check(int value, int min, int max)
 bool input_read_line(char *buffer, size_t buffer_size)
 {
     if (buffer == nullptr) return false;
+    if (buffer_size < 2 || buffer_size >= INT_MAX) return false;
     if (!fgets(buffer, buffer_size, stdin)) return false;
 
     size_t len = 0;
@@ -57,12 +58,12 @@ bool input_read_line(char *buffer, size_t buffer_size)
 
 bool input_read_int(int *value, int min, int max, size_t buffer_size)
 {
+    if (value == nullptr) return false;
     if (buffer_size < 2 || buffer_size >= INT_MAX) return false;
 
     int temp_value;
     char buffer[buffer_size];
-
-    if (value == nullptr) return false;
+    
     if (!input_read_line(buffer, buffer_size)) return false;
     if (!input_parse_int(buffer, &temp_value)) return false;
     if (!input_limit_check(temp_value, min, max)) return false;
