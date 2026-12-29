@@ -1,6 +1,5 @@
 #include "game.h"
 #include "board.h"
-#include "card.h"
 #include "history.h"
 #include "input.h"
 #include "player.h"
