@@ -15,10 +15,10 @@ static void game_select_card(Game *game, Position *position)
     int column;
 
     printf("\nChoose the row: ");
-    if (!input_read_int(&row, 0, game->board.rows - 1, 256)) return;
+    if (!input_read_int(&row, 1, game->board.rows - 1, 256)) return;
 
     printf("\nChoose the column: ");
-    if (!input_read_int(&column, 0, game->board.columns - 1, 256)) return;
+    if (!input_read_int(&column, 1, game->board.columns - 1, 256)) return;
 
     Position temp_position = {.row = row, .column = column};
 
