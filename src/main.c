@@ -1,7 +1,9 @@
-#include <stdio.h>
+#include "board.h"
 
 int main(void)
 {
-    printf("\nHello console\n");
+    Board board;
+    board_init(&board, 2, 4);
+    board_generate(&board);
     return 0;
 }
